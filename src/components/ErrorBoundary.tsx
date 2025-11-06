@@ -6,6 +6,7 @@ import {COLORS, SPACING} from '../constants';
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
+  onError?: (error: Error, errorInfo: ErrorInfo) => void;
 }
 
 interface State {
@@ -22,15 +23,26 @@ export class ErrorBoundary extends Component<Props, State> {
     };
   }
 
-  static getDerivedStateFromError(error: Error): State {
+  static getDerivedStateFromError(error: unknown): State {
+    // Convert unknown error to Error instance
+    const errorInstance =
+      error instanceof Error
+        ? error
+        : new Error(typeof error === 'string' ? error : 'An unknown error occurred');
+
     return {
       hasError: true,
-      error,
+      error: errorInstance,
     };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
+    
+    // Call optional onError callback for external error handling/reporting
+    if (this.props.onError) {
+      this.props.onError(error, errorInfo);
+    }
   }
 
   handleReset = () => {
@@ -52,7 +64,12 @@ export class ErrorBoundary extends Component<Props, State> {
             <AppText size="xl" weight="bold" color="error" marginBottom="md">
               Something went wrong
             </AppText>
-            <AppText size="md" color="textSecondary" marginBottom="lg" align="center">
+            <AppText
+              size="md"
+              color="textSecondary"
+              marginBottom="lg"
+              align="center"
+              numberOfLines={3}>
               {this.state.error?.message || 'An unexpected error occurred'}
             </AppText>
             <AppButton

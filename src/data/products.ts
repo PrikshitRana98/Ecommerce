@@ -37,7 +37,7 @@ export const staticProducts: Product[] = [
     name: 'Coffee Maker',
     description: 'Programmable coffee maker with thermal carafe and auto-shutoff',
     price: 89.99,
-    image: 'https://images.unsplash.com/photo-1517668808823-f8c76b5e32d0?w=400',
+    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400',
     category: 'Home & Kitchen',
     inStock: true,
     rating: 4.6,

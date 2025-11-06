@@ -6,20 +6,22 @@ import type {Language} from '../../redux/slices/appSlice';
 interface SettingsModalProps {
   visible: boolean;
   onClose: () => void;
-  // onLanguageSelect?: (language: Language) => void;
+  onLanguageSelect?: (language: Language) => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   visible,
   onClose,
-  
+  onLanguageSelect,
 }) => {
   const handleLanguageSelect = useCallback(
     (language: Language) => {
-      
+      if (onLanguageSelect) {
+        onLanguageSelect(language);
+      }
       onClose();
     },
-    [onClose ],
+    [onClose, onLanguageSelect],
   );
 
   return (
@@ -33,7 +35,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       showCloseButton={true}
       closeOnBackdropPress={true}
       closeOnBackPress={true}>
-      <Settings visible={visible} onClose={onClose} />
+      <Settings onLanguageSelect={handleLanguageSelect} />
     </AppModal>
   );
 };

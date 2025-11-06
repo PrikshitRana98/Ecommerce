@@ -9,6 +9,8 @@ import {
   Platform,
   Animated,
   Dimensions,
+  ViewStyle,
+  StyleProp,
 } from 'react-native';
 import {COLORS, SPACING} from '../constants';
 import {AppText} from './AppText';
@@ -43,9 +45,9 @@ export interface AppModalProps {
   /** Backdrop opacity (0-1) */
   backdropOpacity?: number;
   /** Custom container style */
-  containerStyle?: object;
+  containerStyle?: StyleProp<ViewStyle>;
   /** Custom content style */
-  contentStyle?: object;
+  contentStyle?: StyleProp<ViewStyle>;
   /** Modal title */
   title?: string;
   /** Whether to handle keyboard */
@@ -151,8 +153,8 @@ const AppModal: React.FC<AppModalProps> = ({
     return sizeMap[size];
   }, [size, width]);
 
-  const modalPositionStyles = useMemo(() => {
-    const positionMap = {
+  const modalPositionStyles = useMemo((): ViewStyle => {
+    const positionMap: Record<ModalPosition, ViewStyle> = {
       center: {justifyContent: 'center', alignItems: 'center'},
       bottom: {justifyContent: 'flex-end', alignItems: 'center'},
       top: {justifyContent: 'flex-start', alignItems: 'center'},
@@ -172,7 +174,7 @@ const AppModal: React.FC<AppModalProps> = ({
   );
 
   const contentContainerStyle = useMemo(
-    () => [
+    (): StyleProp<ViewStyle> => [
       styles.modalContainer,
       modalSizeStyles,
       position === 'bottom' && styles.bottomModal,
@@ -180,7 +182,7 @@ const AppModal: React.FC<AppModalProps> = ({
       maxWidth && {maxWidth},
       maxHeight && {maxHeight},
       contentStyle,
-    ],
+    ].filter(Boolean) as StyleProp<ViewStyle>,
     [modalSizeStyles, position, maxWidth, maxHeight, contentStyle],
   );
 
