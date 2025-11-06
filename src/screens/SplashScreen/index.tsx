@@ -1,11 +1,12 @@
 // Splash Screen
 
-import React, { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { SCREEN_NAMES } from '../constants';
-import { RootStackParamList } from '../navigation/AppNavigator';
+import React, {useEffect} from 'react';
+import {Text, View} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {SCREEN_NAMES} from '../../constants';
+import {RootStackParamList} from '../../navigation/AppNavigator';
+import {styles} from './styles';
 
 type SplashScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -30,20 +31,6 @@ const SplashScreen = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-  },
-  text: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#007AFF',
-  },
-});
 
 export default SplashScreen;
 

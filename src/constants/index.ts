@@ -33,7 +33,19 @@ export const COLORS = {
   surface: '#FFFFFF',
   text: '#000000',
   textSecondary: '#8E8E93',
+  lightText: '#FFFFFF',
   border: '#C6C6C8',
+  borderLight: '#E5E5EA',
+  borderDark: '#8E8E93',
+  shadow: 'rgba(0, 0, 0, 0.1)',
+  shadowDark: 'rgba(0, 0, 0, 0.2)',
+  shadowLight: 'rgba(0, 0, 0, 0.05)',
+  disabled: '#C7C7CC',
+  placeholder: '#8E8E93',
+  divider: '#E5E5EA',
+  overlay: 'rgba(0, 0, 0, 0.5)',
+  inputBackground: '#F2F2F7',
+  cardBackground: '#FFFFFF',
 } as const;
 
 export const SPACING = {

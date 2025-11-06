@@ -39,12 +39,12 @@ const AppNavigator = () => {
         <Stack.Screen
           name={SCREEN_NAMES.HOME}
           component={HomeScreen}
-          options={{ title: 'Home' }}
+          options={{ headerShown: false }}
         />
         <Stack.Screen
           name={SCREEN_NAMES.CART}
           component={CartScreen}
-          options={{ title: 'Cart' }}
+          options={{ title: 'Cart', headerShown: false }}
         />
       </Stack.Navigator>
     </NavigationContainer>
